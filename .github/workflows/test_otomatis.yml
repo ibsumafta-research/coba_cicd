@@ -10,7 +10,6 @@ jobs:
   jalankan-tes:
     runs-on: ubuntu-latest
 
-    # KONFIGURASI DATABASE SEMENTARA (DOCKER SERVICE CONTAINER)
     services:
       postgres:
         image: postgres:15
@@ -20,7 +19,6 @@ jobs:
           POSTGRES_DB: db_sqa_sementara
         ports:
           - 5432:5432
-        # Tunggu sampai database benar-benar siap menerima koneksi sebelum tes jalan
         options: >-
           --health-cmd pg_isready
           --health-interval 10s
@@ -41,10 +39,25 @@ jobs:
           rm -rf node_modules package-lock.json
           npm install
 
+      - name: Instal Browser Chromium untuk Playwright
+        run: npx playwright install --with-deps chromium
+
       - name: Tahap 1 - Jalankan Unit Testing
         run: npm run test:unit
 
-      - name: Tahap 2 - Jalankan Integration Testing dengan PostgreSQL
+      - name: Tahap 2 - Jalankan Integration Testing
         env:
           DATABASE_URL: postgresql://user_sqa:password_sqa@localhost:5432/db_sqa_sementara
         run: npm run test:integration
+
+      - name: Tahap 3 - Jalankan E2E UI Testing (Browser)
+        env:
+          DATABASE_URL: postgresql://user_sqa:password_sqa@localhost:5432/db_sqa_sementara
+        run: npm run test:e2e
+
+      - name: Unggah Bukti Error (Screenshot/Video) Jika E2E Gagal
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: bukti-gagal-playwright
+          path: test-results/
