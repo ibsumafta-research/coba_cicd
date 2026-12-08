@@ -1,0 +1,28 @@
+name: Robot Penguji SQA
+
+# Kapan robot ini bekerja? Setiap ada kode baru masuk (push)
+on: [push]
+
+jobs:
+  jalankan-tes:
+    # Robot menggunakan komputer virtual Linux Ubuntu
+    runs-on: ubuntu-latest
+
+    steps:
+      # Langkah 1: Robot mengambil kode Anda dari GitHub
+      - name: Ambil Kode
+        uses: actions/checkout@v4
+
+      # Langkah 2: Robot menginstal Node.js
+      - name: Siapkan Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      # Langkah 3: Robot menginstal Jest
+      - name: Instal Alat Tes
+        run: npm install
+
+      # Langkah 4: Robot menjalankan perintah npm test
+      - name: Jalankan Pengujian SQA
+        run: npm test
