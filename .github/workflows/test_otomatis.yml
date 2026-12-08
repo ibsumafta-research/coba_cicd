@@ -20,5 +20,8 @@ jobs:
           rm -rf node_modules package-lock.json
           npm install
 
-      - name: Jalankan Pengujian SQA
-        run: npx jest
+      - name: Tahap 1 - Jalankan Unit Testing
+        run: npm run test:unit
+
+      - name: Tahap 2 - Jalankan Integration Testing
+        run: npm run test:integration

@@ -4,7 +4,8 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "test": "jest"
+    "test:unit": "jest kalkulator.test.js",
+    "test:integration": "jest api.integration.test.js"
   },
   "keywords": [],
   "author": "",
@@ -12,5 +13,9 @@
   "type": "commonjs",
   "devDependencies": {
     "jest": "^30.5.2"
+  },
+  "dependencies": {
+    "express": "^5.3.0",
+    "supertest": "^7.3.2"
   }
 }
