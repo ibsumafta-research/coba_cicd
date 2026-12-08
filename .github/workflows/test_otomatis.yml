@@ -6,6 +6,23 @@ jobs:
   jalankan-tes:
     runs-on: ubuntu-latest
 
+    # KONFIGURASI DATABASE SEMENTARA (DOCKER SERVICE CONTAINER)
+    services:
+      postgres:
+        image: postgres:15
+        env:
+          POSTGRES_USER: user_sqa
+          POSTGRES_PASSWORD: password_sqa
+          POSTGRES_DB: db_sqa_sementara
+        ports:
+          - 5432:5432
+        # Tunggu sampai database benar-benar siap menerima koneksi sebelum tes jalan
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+
     steps:
       - name: Ambil Kode
         uses: actions/checkout@v4
@@ -23,5 +40,7 @@ jobs:
       - name: Tahap 1 - Jalankan Unit Testing
         run: npm run test:unit
 
-      - name: Tahap 2 - Jalankan Integration Testing
+      - name: Tahap 2 - Jalankan Integration Testing dengan PostgreSQL
+        env:
+          DATABASE_URL: postgresql://user_sqa:password_sqa@localhost:5432/db_sqa_sementara
         run: npm run test:integration
