@@ -5,13 +5,15 @@
   "main": "index.js",
   "scripts": {
     "test:unit": "jest kalkulator.test.js",
-    "test:integration": "jest api.integration.test.js"
+    "test:integration": "jest api.integration.test.js",
+    "test:e2e": "playwright test"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
   "type": "commonjs",
   "devDependencies": {
+    "@playwright/test": "^1.65.2",
     "jest": "^30.5.2"
   },
   "dependencies": {

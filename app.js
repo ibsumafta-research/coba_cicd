@@ -4,6 +4,7 @@ const pool = require('./db');
 
 const app = express();
 app.use(express.json());
+app.use(express.static('public'));
 
 // Endpoint 1: Hitung dan simpan hasil ke PostgreSQL
 app.post('/api/hitung', async (req, res) => {

@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Kalkulator SQA CI/CD</title>
+</head>
+<body>
+  <h1>Aplikasi Kalkulator SQA</h1>
+
+  <input type="number" id="input-angka1" placeholder="Angka Pertama" />
+  <input type="number" id="input-angka2" placeholder="Angka Kedua" />
+  <button id="btn-hitung">Hitung Sekarang</button>
+
+  <p id="teks-hasil">Hasil akan muncul di sini</p>
+
+  <script>
+    document.getElementById('btn-hitung').addEventListener('click', async () => {
+      const angka1 = Number(document.getElementById('input-angka1').value);
+      const angka2 = Number(document.getElementById('input-angka2').value);
+
+      const response = await fetch('/api/hitung', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ angka1, angka2 })
+      });
+
+      const data = await response.json();
+      const elemenHasil = document.getElementById('teks-hasil');
+      
+      if (response.ok) {
+        elemenHasil.innerText = 'Hasil Penjumlahan: ' + data.hasil;
+      } else {
+        elemenHasil.innerText = 'Error: ' + data.error;
+      }
+    });
+  </script>
+</body>
+</html>
